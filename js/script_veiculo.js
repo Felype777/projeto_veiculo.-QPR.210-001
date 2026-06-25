@@ -1,58 +1,151 @@
-import { calcularSeguro, calcularIPVA } from "./script_calculo.js"
+//IMPORTANDO FUNÇÕES
+import { calcularSeguro, calcularIPVA }
+from "./script_calculo.js"
 
 
-const form = document.querySelector('#formVeiculo')
+//CAPTURA DOS ELEMENTOS
+const formVeiculo =
+document.querySelector(
+'#formVeiculo'
+)
 
-const listaVeiculos = document.querySelector('#listaVeiculos')
+const divListaVeiculos =
+document.querySelector(
+'#listaVeiculos'
+)
 
-const inputModelo = document.querySelector('#modelo')
-const inputMarca = document.querySelector('#marca')
-const inputPlaca = document.querySelector('#placa')
-const inputAno = document.querySelector('#ano')
-const inputValor = document.querySelector('#valor')
+const btnLimpar =
+document.querySelector(
+'#btn-limpar'
+)
+
+const inputModelo =
+document.querySelector(
+'#modelo'
+)
+
+const inputMarca =
+document.querySelector(
+'#marca'
+)
+
+const inputPlaca =
+document.querySelector(
+'#placa'
+)
+
+const inputAno =
+document.querySelector(
+'#ano'
+)
+
+const inputValor =
+document.querySelector(
+'#valor'
+)
 
 
-form.addEventListener('submit',(evt)=>{
+//BOTÃO LIMPAR FORMULÁRIO
+btnLimpar.addEventListener(
+'click',
+function(){
+
+    formVeiculo.reset()
+
+}
+)
+
+
+//CADASTRAR VEÍCULO
+formVeiculo.addEventListener(
+'submit',
+(evt)=>{
 
     evt.preventDefault()
 
-    let modelo = inputModelo.value
-    let marca = inputMarca.value
-    let placa = inputPlaca.value
-    let ano = Number(inputAno.value)
-    let valor = Number(inputValor.value)
 
-    let combustivel =
-    document.querySelector(
-    'input[name="combustivel"]:checked'
-    ).value
+    let modelo =
+    inputModelo.value
 
+    let marca =
+    inputMarca.value
 
-    let anoAtual = new Date().getFullYear()
+    let placa =
+    inputPlaca.value
 
-    let idadeVeiculo = anoAtual - ano
-
-
-    let seguro = calcularSeguro(valor)
-
-    let ipva = calcularIPVA(
-        valor,
-        combustivel,
-        idadeVeiculo
+    let ano =
+    Number(
+    inputAno.value
     )
 
-    let licenciamento = 150
+    let valor =
+    Number(
+    inputValor.value
+    )
+
+
+    let radioCombustivel =
+    document.querySelector(
+    'input[name="combustivel"]:checked'
+    )
+
+
+    if(
+        !radioCombustivel
+    ){
+
+        alert(
+        'Selecione o combustível'
+        )
+
+        return
+
+    }
+
+
+    let combustivel =
+    radioCombustivel.value
+
+
+    let anoAtual =
+    new Date()
+    .getFullYear()
+
+    let idadeVeiculo =
+    anoAtual - ano
+
+
+    let seguro =
+    calcularSeguro(
+    valor
+    )
+
+    let ipva =
+    calcularIPVA(
+    valor,
+    combustivel,
+    idadeVeiculo
+    )
+
+
+    let licenciamento =
+    150
 
     let valorFinal
 
-    if(ipva == "Isento"){
+
+    if(
+        ipva == "Isento"
+    ){
 
         valorFinal =
         valor +
         seguro +
         licenciamento
 
-    }else{
+    }
+
+    else{
 
         valorFinal =
         valor +
@@ -64,11 +157,15 @@ form.addEventListener('submit',(evt)=>{
 
 
     const card =
-    document.createElement('div')
+    document.createElement(
+    'div'
+    )
 
-    card.classList.add('card')
+    card.classList.add(
+    'card'
+    )
 
-    card.innerHTML = `
+    card.innerHTML=`
 
     <h3>${modelo}</h3>
 
@@ -80,16 +177,26 @@ form.addEventListener('submit',(evt)=>{
 
     <p>Seguro: R$ ${seguro.toFixed(2)}</p>
 
-    <p>IPVA: ${ipva=="Isento" ? ipva : "R$ "+ipva.toFixed(2)}</p>
+    <p>IPVA:
+    ${ipva=="Isento"
+    ? ipva
+    : "R$ "+ipva.toFixed(2)}
+    </p>
 
-    <p>Licenciamento: R$ ${licenciamento.toFixed(2)}</p>
+    <p>Licenciamento:
+    R$ ${licenciamento.toFixed(2)}
+    </p>
 
-    <p>Valor Final: R$ ${valorFinal.toFixed(2)}</p>
+    <p>Valor Final:
+    R$ ${valorFinal.toFixed(2)}
+    </p>
 
     `
 
-    listaVeiculos.appendChild(card)
+    divListaVeiculos.appendChild(
+    card
+    )
 
-    form.reset()
+    formVeiculo.reset()
 
 })

@@ -34,6 +34,7 @@ function calcularIPVA(valorVeiculo, combustivel, idadeVeiculo){
 
         default:
             return 0
+
     }
 
 }
