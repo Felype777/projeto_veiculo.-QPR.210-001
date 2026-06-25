@@ -1,99 +1,95 @@
-import {calcularSeguro, calcularIPVA}
-from "./script_calculo.js";
-
-const formulario=document.getElementById("formVeiculo");
-
-const lista=document.getElementById("listaVeiculos");
-
-formulario.addEventListener("submit",(e)=>{
-
-e.preventDefault();
-
-const modelo=
-document.getElementById("modelo").value;
-
-const marca=
-document.getElementById("marca").value;
-
-const placa=
-document.getElementById("placa").value;
-
-const ano=
-Number(document.getElementById("ano").value);
-
-const valor=
-Number(document.getElementById("valor").value);
-
-const combustivel=
-document.querySelector(
-'input[name="combustivel"]:checked'
-).value;
+import { calcularSeguro, calcularIPVA } from "./script_calculo.js"
 
 
-const anoAtual=
-new Date().getFullYear();
+const form = document.querySelector('#formVeiculo')
 
-const idade=
-anoAtual-ano;
+const listaVeiculos = document.querySelector('#listaVeiculos')
 
-const seguro=
-calcularSeguro(valor);
-
-const ipva=
-calcularIPVA(
-valor,
-combustivel,
-idade
-);
-
-let valorFinal;
-
-if(ipva==="Isento"){
-
-valorFinal=
-valor+seguro;
-
-}else{
-
-valorFinal=
-valor+seguro+ipva;
-
-}
+const inputModelo = document.querySelector('#modelo')
+const inputMarca = document.querySelector('#marca')
+const inputPlaca = document.querySelector('#placa')
+const inputAno = document.querySelector('#ano')
+const inputValor = document.querySelector('#valor')
 
 
-const card=document.createElement("div");
+form.addEventListener('submit',(evt)=>{
 
-card.classList.add("card");
+    evt.preventDefault()
 
-card.innerHTML=`
+    let modelo = inputModelo.value
+    let marca = inputMarca.value
+    let placa = inputPlaca.value
+    let ano = Number(inputAno.value)
+    let valor = Number(inputValor.value)
 
-<p><strong>Modelo:</strong> ${modelo}</p>
+    let combustivel =
+    document.querySelector(
+    'input[name="combustivel"]:checked'
+    ).value
 
-<p><strong>Marca:</strong> ${marca}</p>
 
-<p><strong>Placa:</strong> ${placa}</p>
+    let anoAtual = new Date().getFullYear()
 
-<p><strong>Idade:</strong> ${idade} anos</p>
+    let idadeVeiculo = anoAtual - ano
 
-<p><strong>Seguro:</strong> R$ ${seguro.toFixed(2)}</p>
 
-<p><strong>IPVA:</strong> ${
-ipva==="Isento"
-?ipva
-:"R$ "+ipva.toFixed(2)
-}</p>
+    let seguro = calcularSeguro(valor)
 
-<p><strong>Licenciamento:</strong>
-R$ 150.00</p>
+    let ipva = calcularIPVA(
+        valor,
+        combustivel,
+        idadeVeiculo
+    )
 
-<p><strong>Valor final:</strong>
-R$ ${valorFinal.toFixed(2)}
-</p>
+    let licenciamento = 150
 
-`;
+    let valorFinal
 
-lista.appendChild(card);
+    if(ipva == "Isento"){
 
-formulario.reset();
+        valorFinal =
+        valor +
+        seguro +
+        licenciamento
 
-});
+    }else{
+
+        valorFinal =
+        valor +
+        seguro +
+        ipva +
+        licenciamento
+
+    }
+
+
+    const card =
+    document.createElement('div')
+
+    card.classList.add('card')
+
+    card.innerHTML = `
+
+    <h3>${modelo}</h3>
+
+    <p>Marca: ${marca}</p>
+
+    <p>Placa: ${placa}</p>
+
+    <p>Idade: ${idadeVeiculo} anos</p>
+
+    <p>Seguro: R$ ${seguro.toFixed(2)}</p>
+
+    <p>IPVA: ${ipva=="Isento" ? ipva : "R$ "+ipva.toFixed(2)}</p>
+
+    <p>Licenciamento: R$ ${licenciamento.toFixed(2)}</p>
+
+    <p>Valor Final: R$ ${valorFinal.toFixed(2)}</p>
+
+    `
+
+    listaVeiculos.appendChild(card)
+
+    form.reset()
+
+})

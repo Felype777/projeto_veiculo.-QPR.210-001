@@ -1,75 +1,86 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-    <head>
-       <meta charset="UTF-8">
-       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-       <title>Cálculo Seguro e IPVA</title>
 
-          
-       <link rel="stylesheet" href="css/style_veiculo.css">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Veículos</title>
 
+    <link rel="stylesheet" href="./css/style_veiculo.css">
 
-  </head>
+    <script type="module" src="./js/script_veiculo.js" defer></script>
+
+</head>
+
 <body>
 
+<div id="geral">
 
-       <div class="container">
+    <h3>Cadastro de Veículos</h3>
 
-<h1>Cadastro de Veículos</h1>
+    <hr>
 
-            <form id="formVeiculo">
+    <form id="formVeiculo">
 
-    <input type="text" id="modelo" placeholder="Modelo" required>
-    <input type="text" id="marca" placeholder="Marca" required>
-    <input type="text" id="placa" placeholder="Placa" required>
-    <input type="number" id="ano" placeholder="Ano fabricação" required>
-    <input type="number" id="valor" placeholder="Valor do veículo" required>
+        <h3>Dados do Veículo</h3>
 
-                 <h3>Tipo combustível</h3>
+        <label for="modelo">Modelo</label>
+        <input type="text" id="modelo" required>
 
-            <div class="radio-group">
+        <br><br>
 
-       <label>
+        <label for="marca">Marca</label>
+        <input type="text" id="marca" required>
 
-    <input type="radio" name="combustivel" value="gasolina" required>
-Gasolina
-</label>
+        <br><br>
 
-<label>
-     <input type="radio" name="combustivel" value="etanol">
-Etanol
-</label>
+        <label for="placa">Placa</label>
+        <input type="text" id="placa" required>
 
-<label>
-     <input type="radio" name="combustivel" value="bicombustivel">
-Bicombustível
-</label>
+        <br><br>
 
-<label>
-     <input type="radio" name="combustivel" value="hibrido">
-Híbrido
-</label>
+        <label for="ano">Ano fabricação</label>
+        <input type="number" id="ano" required>
 
-<label>
-     <input type="radio" name="combustivel" value="eletrico">
-Elétrico
-</label>
+        <br><br>
 
-                      </div>
+        <label for="valor">Valor veículo</label>
+        <input type="number" id="valor" required>
 
-<button type="submit">
-Adicionar
-</button>
+        <br><br>
 
-</form>
+        <h3>Tipo Combustível</h3>
 
-<h2>Veículos cadastrados</h2>
+        <input type="radio" name="combustivel" value="gasolina" required>
+        <label>Gasolina</label><br>
 
-<div id="listaVeiculos"></div>
+        <input type="radio" name="combustivel" value="etanol">
+        <label>Etanol</label><br>
+
+        <input type="radio" name="combustivel" value="bicombustivel">
+        <label>Bicombustível</label><br>
+
+        <input type="radio" name="combustivel" value="hibrido">
+        <label>Híbrido</label><br>
+
+        <input type="radio" name="combustivel" value="eletrico">
+        <label>Elétrico</label>
+
+        <br><br>
+
+        <button type="submit">
+            Adicionar
+        </button>
+
+    </form>
+
+    <hr>
+
+    <h3>Veículos cadastrados</h3>
+
+    <div id="listaVeiculos"></div>
 
 </div>
-
-                     <script type="module" src="js/script_veiculo.js"></script>
 
 </body>
 </html>
