@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+       <meta charset="UTF-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1.0">
+       <title>Cálculo Seguro e IPVA</title>
+
+          
+       <link rel="stylesheet" href="css/style_veiculo.css">
+
+
+  </head>
+<body>
+
+
+       <div class="container">
+
+<h1>Cadastro de Veículos</h1>
+
+            <form id="formVeiculo">
+
+    <input type="text" id="modelo" placeholder="Modelo" required>
+    <input type="text" id="marca" placeholder="Marca" required>
+    <input type="text" id="placa" placeholder="Placa" required>
+    <input type="number" id="ano" placeholder="Ano fabricação" required>
+    <input type="number" id="valor" placeholder="Valor do veículo" required>
+
+                 <h3>Tipo combustível</h3>
+
+            <div class="radio-group">
+
+       <label>
+
+    <input type="radio" name="combustivel" value="gasolina" required>
+Gasolina
+</label>
+
+<label>
+     <input type="radio" name="combustivel" value="etanol">
+Etanol
+</label>
+
+<label>
+     <input type="radio" name="combustivel" value="bicombustivel">
+Bicombustível
+</label>
+
+<label>
+     <input type="radio" name="combustivel" value="hibrido">
+Híbrido
+</label>
+
+<label>
+     <input type="radio" name="combustivel" value="eletrico">
+Elétrico
+</label>
+
+                      </div>
+
+<button type="submit">
+Adicionar
+</button>
+
+</form>
+
+<h2>Veículos cadastrados</h2>
+
+<div id="listaVeiculos"></div>
+
+</div>
+
+                     <script type="module" src="js/script_veiculo.js"></script>
+
+</body>
+</html>
